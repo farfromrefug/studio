@@ -19,7 +19,7 @@
 
     <properties>
         <frontend-src-dir>${project.basedir}/javascript</frontend-src-dir>
-        <node.version>v12.22.12</node.version>
+        <node.version>v16.20.2</node.version>
         <yarn.version>v1.16.0</yarn.version>
         <frontend-maven-plugin.version>1.12.1</frontend-maven-plugin.version>
         <vertx.version>4.2.4</vertx.version>
