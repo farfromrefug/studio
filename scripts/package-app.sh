@@ -9,7 +9,7 @@ OUT_DIR="$(mkdir -p "$2" && cd "$2" && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-unzip -q "$DIST_ZIP" -d "$WORK/dist"
+if command -v unzip >/dev/null; then unzip -q "$DIST_ZIP" -d "$WORK/dist"; else 7z x -y -bso0 "-o$WORK/dist" "$DIST_ZIP"; fi # Git Bash on Windows has no unzip
 DIST="$(echo "$WORK"/dist/*/)"
 
 # jpackage puts every jar of --input on the classpath: flatten dist + lib/
